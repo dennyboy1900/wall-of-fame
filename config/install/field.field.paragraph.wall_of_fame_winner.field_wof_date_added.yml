@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_wof_date_added
+    - paragraphs.paragraphs_type.wall_of_fame_winner
+  module:
+    - datetime
+id: paragraph.wall_of_fame_winner.field_wof_date_added
+field_name: field_wof_date_added
+entity_type: paragraph
+bundle: wall_of_fame_winner
+label: 'Date Added'
+description: 'The date when this winner was added'
+required: true
+translatable: true
+default_value:
+  - default_date_type: now
+    default_date: now
+default_value_callback: ''
+settings: {  }
+field_type: datetime

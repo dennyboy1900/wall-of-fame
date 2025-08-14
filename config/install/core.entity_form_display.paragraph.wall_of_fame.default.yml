@@ -1,0 +1,44 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wall_of_fame.field_title
+    - field.field.paragraph.wall_of_fame.field_wof_winners
+    - paragraphs.paragraphs_type.wall_of_fame
+  module:
+    - paragraphs
+id: paragraph.wall_of_fame.default
+targetEntityType: paragraph
+bundle: wall_of_fame
+mode: default
+content:
+  field_title:
+    type: string_textfield
+    weight: -1
+    region: content
+    settings:
+      size: 60
+      placeholder: 'Enter the main title for Wall of Fame'
+    third_party_settings: {  }
+  field_wof_winners:
+    type: paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Winners
+      title_plural: Winners
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: wall_of_fame_winner
+      features:
+        duplicate: duplicate
+        collapse_edit_all: collapse_edit_all
+        add_above: '0'
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

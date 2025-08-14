@@ -1,0 +1,53 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the Wall of Fame module.
+ */
+
+use Drupal\Core\Config\FileStorage;
+use Drupal\Core\Config\StorageInterface;
+
+/**
+ * Implements hook_install().
+ */
+function wall_of_fame_install() {
+  // Import configurations after module installation.
+  $config_path = \Drupal::service('extension.list.module')->getPath('wall_of_fame') . '/config/install';
+  $config_source = new FileStorage($config_path);
+  $config_storage = \Drupal::service('config.storage');
+  
+  $configs_to_import = [
+    'paragraphs.paragraphs_type.wall_of_fame',
+    'paragraphs.paragraphs_type.wall_of_fame_winner',
+    'field.storage.paragraph.field_wof_title',
+    'field.field.paragraph.wall_of_fame.field_wof_title',
+    'field.storage.paragraph.field_wof_winners',
+    'field.field.paragraph.wall_of_fame.field_wof_winners',
+    'field.storage.paragraph.field_wof_winner_image',
+    'field.field.paragraph.wall_of_fame_winner.field_wof_winner_image',
+    'field.storage.paragraph.field_wof_winner_title',
+    'field.field.paragraph.wall_of_fame_winner.field_wof_winner_title',
+    'field.storage.paragraph.field_wof_winner_subtitle',
+    'field.field.paragraph.wall_of_fame_winner.field_wof_winner_subtitle',
+    'field.storage.paragraph.field_wof_winner_description',
+    'field.field.paragraph.wall_of_fame_winner.field_wof_winner_description',
+    'field.storage.paragraph.field_wof_date_added',
+    'field.field.paragraph.wall_of_fame_winner.field_wof_date_added',
+    'core.entity_form_display.paragraph.wall_of_fame.default',
+    'core.entity_view_display.paragraph.wall_of_fame.default',
+    'core.entity_form_display.paragraph.wall_of_fame_winner.default',
+    'core.entity_view_display.paragraph.wall_of_fame_winner.default',
+  ];
+
+  foreach ($configs_to_import as $config_name) {
+    if ($data = $config_source->read($config_name)) {
+      $config_storage->write($config_name, $data);
+    }
+  }
+  
+  // Clear cache to ensure new configurations are loaded.
+  drupal_flush_all_caches();
+  
+  \Drupal::messenger()->addMessage(t('Wall of Fame module has been installed successfully. You can now add Wall of Fame paragraphs to your content.'));
+}

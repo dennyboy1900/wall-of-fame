@@ -1,0 +1,12 @@
+name: 'Wall of Fame'
+type: module
+description: 'A paragraph-based module for showcasing competition winners with customizable layouts.'
+package: Custom
+core_version_requirement: ^9.4 || ^10 || ^11
+dependencies:
+  - paragraphs:paragraphs
+  - field:field
+  - image:image
+  - text:text
+  - datetime:datetime
+  - options:options

@@ -1,0 +1,195 @@
+{#
+/**
+ * @file
+ * Wall of Fame Template
+ */
+#}
+
+{{ attach_library('wall_of_fame/wall_of_fame_styles') }}
+
+{% 
+  set classes = [
+    'paragraph',
+    'paragraph--wall-of-fame',
+    'wall-of-fame-container',
+    'winners-count-' ~ winners_count|default(0)
+  ]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+  <div class="frame-828">
+    <div class="frame-846">
+      <div class="wall-of-fame">
+        <div class="wall-of-fame-winners">
+          <div class="header-wall-of-fame-winner">
+            <div class="frame-836">
+              {% if content.field_title %}
+                <h1 class="optional-h2-title-he">{{ content.field_title }}</h1>
+              {% else %}
+                <h1 class="optional-h2-title-he">{{ 'The winner of the Christmas Challenge:'|t }}</h1>
+              {% endif %}
+            </div>
+          </div>
+
+          {# First Winner Section #}
+          {% if processed_winners[0] %}
+            {% set winner = processed_winners[0] %}
+            <div class="winner-main-section">
+              <div class="winner-main-card">
+                
+                {# Winner Content - Left side #}
+                <div class="winner-main-content">
+                  <div class="winner-badge">
+                    <div class="winner-trophy">
+                      <svg class="trophy-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                    </div>
+                    <div class="winner-label">{{ winner.position_label }}</div>
+                  </div>
+                  
+                  {% if winner.title %}
+                    <h2 class="winner-main-title">{{ winner.title }}</h2>
+                  {% endif %}
+                  
+                  {% if winner.subtitle %}
+                    <div class="winner-main-subtitle">{{ winner.subtitle }}</div>
+                  {% endif %}
+                  
+                  {% if winner.description %}
+                    <p class="winner-main-description">{{ winner.description|raw }}</p>
+                  {% endif %}
+                  
+                  {% if winner.date %}
+                    <div class="winner-main-date">
+                      <img src="{{ file_url(base_path ~ 'modules/custom/wall_of_fame/images/location-2@2x.png') }}" alt="Location badge">
+                      <span>{{ 'Added'|t }} {{ winner.date|date('d/m/Y') }}</span>
+                    </div>
+                  {% endif %}
+                </div>
+
+                {# Winner Image - Right side #}
+                <div class="winner-main-image">
+                  {% if winner.image_url %}
+                    <img src="{{ winner.image_url }}" 
+                         alt="{{ winner.image_alt }}" 
+                         class="main-winner-image" />
+                  {% endif %}
+                </div>
+
+              </div>
+            </div>
+          {% endif %}
+
+          {# Second and Third Place Section - Cards with red bars #}
+          {% if processed_winners|length > 1 %}
+            <div class="runners-up-section">
+              <div class="runners-up-grid">
+                
+                {# Second Place #}
+                {% if processed_winners[1] %}
+                  {% set winner = processed_winners[1] %}
+                  <div class="runner-up-card">
+                    <div class="rectangle-red-bar"></div>
+                    
+                    {# Winner Image #}
+                    <div class="runner-up-image">
+                      {% if winner.image_url %}
+                        <img src="{{ winner.image_url }}" 
+                             alt="{{ winner.image_alt }}" 
+                             class="runner-up-img" />
+                      {% endif %}
+                    </div>
+
+                    {# Winner Content Card #}
+                    <div class="runner-up-content">
+                      <div class="runner-up-text">
+                        <div class="runner-up-header">
+                          <div class="runner-up-badge">
+                            <div class="runner-up-trophy">
+                              <img src="{{ file_url(base_path ~ 'modules/custom/wall_of_fame/images/vector-2@2x.png') }}" alt="Winner badge">
+</div>
+                            <div class="runner-up-label">{{ winner.position_label }}</div>
+                          </div>
+                          {% if winner.title %}
+                            <div class="runner-up-title">{{ winner.title }}</div>
+                          {% endif %}
+                        </div>
+                        
+                        <div class="runner-up-details">
+                          {% if winner.subtitle %}
+                            <div class="runner-up-subtitle">{{ winner.subtitle }}</div>
+                          {% endif %}
+                          {% if winner.description %}
+                            <p class="runner-up-description">{{ winner.description|raw }}</p>
+                          {% endif %}
+                          {% if winner.date %}
+                            <div class="runner-up-date">
+                              <img src="{{ file_url(base_path ~ 'modules/custom/wall_of_fame/images/location-2@2x.png') }}" alt="Location badge">
+                              <span>{{ 'Added'|t }} {{ winner.date|date('d/m/Y') }}</span>
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endif %}
+
+                {# Third Place #}
+                {% if processed_winners[2] %}
+                  {% set winner = processed_winners[2] %}
+                  <div class="runner-up-card">
+                    <div class="rectangle-red-bar"></div>
+                    
+                    {# Winner Image #}
+                    <div class="runner-up-image">
+                      {% if winner.image_url %}
+                        <img src="{{ winner.image_url }}" 
+                             alt="{{ winner.image_alt }}" 
+                             class="runner-up-img" />
+                      {% endif %}
+                    </div>
+
+                    {# Winner Content Card #}
+                    <div class="runner-up-content">
+                      <div class="runner-up-text">
+                        <div class="runner-up-header">
+                          <div class="runner-up-badge">
+                            <div class="runner-up-trophy">
+                              <img src="{{ file_url(base_path ~ 'modules/custom/wall_of_fame/images/vector-2@2x.png') }}" alt="Winner badge">
+                            </div>
+                            <div class="runner-up-label">{{ winner.position_label }}</div>
+                          </div>
+                          {% if winner.title %}
+                            <div class="runner-up-title">{{ winner.title }}</div>
+                          {% endif %}
+                        </div>
+                        
+                        <div class="runner-up-details">
+                          {% if winner.subtitle %}
+                            <div class="runner-up-subtitle">{{ winner.subtitle }}</div>
+                          {% endif %}
+                          {% if winner.description %}
+                            <p class="runner-up-description">{{ winner.description|raw }}</p>
+                          {% endif %}
+                          {% if winner.date %}
+                            <div class="runner-up-date">
+                              <img src="{{ file_url(base_path ~ 'modules/custom/wall_of_fame/images/location-2@2x.png') }}" alt="Location badge">
+                              <span>{{ 'Added'|t }} {{ winner.date|date('d/m/Y') }}</span>
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endif %}
+
+              </div>
+            </div>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

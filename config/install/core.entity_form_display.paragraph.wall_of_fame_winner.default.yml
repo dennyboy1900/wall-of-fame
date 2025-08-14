@@ -1,0 +1,60 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.wall_of_fame_winner.field_wof_date_added
+    - field.field.paragraph.wall_of_fame_winner.field_wof_winner_description
+    - field.field.paragraph.wall_of_fame_winner.field_wof_winner_image
+    - field.field.paragraph.wall_of_fame_winner.field_wof_winner_subtitle
+    - field.field.paragraph.wall_of_fame_winner.field_wof_winner_title
+    - paragraphs.paragraphs_type.wall_of_fame_winner
+  module:
+    - datetime
+    - image
+    - text
+id: paragraph.wall_of_fame_winner.default
+targetEntityType: paragraph
+bundle: wall_of_fame_winner
+mode: default
+content:
+  field_wof_date_added:
+    type: datetime_default
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_wof_winner_description:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_wof_winner_image:
+    type: image_image
+    weight: 0
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_wof_winner_subtitle:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_wof_winner_title:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

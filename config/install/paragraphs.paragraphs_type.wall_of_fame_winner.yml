@@ -1,0 +1,9 @@
+langcode: en
+status: true
+dependencies: {  }
+id: wall_of_fame_winner
+label: 'Wall of Fame Winner'
+icon_uuid: null
+icon_default: null
+description: 'Individual winner component for Wall of Fame.'
+behavior_plugins: {  }

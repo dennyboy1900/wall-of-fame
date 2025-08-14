@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_wof_winner_description
+    - paragraphs.paragraphs_type.wall_of_fame_winner
+  module:
+    - text
+id: paragraph.wall_of_fame_winner.field_wof_winner_description
+field_name: field_wof_winner_description
+entity_type: paragraph
+bundle: wall_of_fame_winner
+label: 'Description'
+description: 'Detailed description of the winner or their achievement'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

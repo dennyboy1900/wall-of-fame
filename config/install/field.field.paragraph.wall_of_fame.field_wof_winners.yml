@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_wof_winners
+    - paragraphs.paragraphs_type.wall_of_fame
+    - paragraphs.paragraphs_type.wall_of_fame_winner
+  module:
+    - entity_reference_revisions
+id: paragraph.wall_of_fame.field_wof_winners
+field_name: field_wof_winners
+entity_type: paragraph
+bundle: wall_of_fame
+label: Winners
+description: 'Add up to 3 competition winners'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    negate: 0
+    target_bundles:
+      wall_of_fame_winner: wall_of_fame_winner
+    target_bundles_drag_drop:
+      wall_of_fame_winner:
+        enabled: true
+        weight: 2
+field_type: entity_reference_revisions

@@ -1,0 +1,9 @@
+wall_of_fame_styles:
+  css:
+    theme:
+      css/wall-of-fame.css: {}
+  js:
+    js/wall-of-fame.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

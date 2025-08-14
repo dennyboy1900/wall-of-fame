@@ -1,0 +1,107 @@
+<?php
+
+/**
+ * @file
+ * Contains wall_of_fame.module - РАБОЧАЯ ВЕРСИЯ.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function wall_of_fame_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.wall_of_fame':
+      $output = '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('The Wall of Fame module provides a paragraph component for showcasing competition winners.') . '</p>';
+      return $output;
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function wall_of_fame_theme($existing, $type, $theme, $path) {
+  return [
+    'paragraph__wall_of_fame' => [
+      'base hook' => 'paragraph',
+      'template' => 'paragraph--wall-of-fame',
+      'path' => $path . '/templates',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_paragraph().
+ */
+function wall_of_fame_preprocess_paragraph(&$variables) {
+  $paragraph = $variables['paragraph'];
+  
+  if ($paragraph->bundle() == 'wall_of_fame') {
+    // Attach CSS library
+    $variables['#attached']['library'][] = 'wall_of_fame/wall_of_fame_styles';
+    
+    // Process winners and make them available to template
+    if ($paragraph->hasField('field_wof_winners') && !$paragraph->get('field_wof_winners')->isEmpty()) {
+      $winners_field = $paragraph->get('field_wof_winners');
+      $winners = $winners_field->referencedEntities();
+      
+      $processed_winners = [];
+      
+      foreach ($winners as $index => $winner) {
+        $position = $index + 1;
+        
+        // Get all field values
+        $winner_data = [
+          'position' => $position,
+          'position_class' => $position == 1 ? 'first' : ($position == 2 ? 'second' : 'third'),
+          'position_label' => $position == 1 ? t('Winner') : ($position == 2 ? t('Second place') : t('Third place')),
+          'title' => '',
+          'subtitle' => '',
+          'description' => '',
+          'date' => '',
+          'image_url' => '',
+          'image_alt' => '',
+        ];
+        
+        // Title
+        if ($winner->hasField('field_wof_winner_title') && !$winner->get('field_wof_winner_title')->isEmpty()) {
+          $winner_data['title'] = $winner->get('field_wof_winner_title')->value;
+        }
+        
+        // Subtitle
+        if ($winner->hasField('field_wof_winner_subtitle') && !$winner->get('field_wof_winner_subtitle')->isEmpty()) {
+          $winner_data['subtitle'] = $winner->get('field_wof_winner_subtitle')->value;
+        }
+        
+        // Description
+        if ($winner->hasField('field_wof_winner_description') && !$winner->get('field_wof_winner_description')->isEmpty()) {
+          $winner_data['description'] = $winner->get('field_wof_winner_description')->value;
+        }
+        
+        // Date
+        if ($winner->hasField('field_wof_date_added') && !$winner->get('field_wof_date_added')->isEmpty()) {
+          $winner_data['date'] = $winner->get('field_wof_date_added')->value;
+        }
+        
+        // Image
+        if ($winner->hasField('field_wof_winner_image') && !$winner->get('field_wof_winner_image')->isEmpty()) {
+          $image_field = $winner->get('field_wof_winner_image');
+          if ($image_field->entity) {
+            /** @var \Drupal\file\Entity\File $file */
+            $file = $image_field->entity;
+            $winner_data['image_url'] = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+            $winner_data['image_alt'] = $image_field->alt ?: t('Winner image');
+          }
+        }
+        
+        $processed_winners[] = $winner_data;
+      }
+      
+      // Make processed data available to template
+      $variables['processed_winners'] = $processed_winners;
+      $variables['winners_count'] = count($processed_winners);
+    }
+  }
+}
